@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>My English Vault · Daily English v3</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#687386;--line:#e3e8f0;--blue:#315efb;--navy:#101827;--green:#16865b;--red:#a83232;--shadow:0 8px 24px rgba(22,34,55,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:28px}
+header{background:var(--navy);color:#fff;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:850;letter-spacing:.2px;font-size:19px}.sub{font-size:12px;color:#b9c3d4;margin-top:3px}
+.pill{border:1px solid #ffffff35;border-radius:99px;padding:5px 10px;font-size:11px;color:#dce5f4;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff12;border:1px solid #ffffff18;padding:10px;border-radius:13px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#c4cede}
+main{padding:17px 15px}.view{display:none}.view.active{display:block}.section-title{font-size:19px;font-weight:850;margin:3px 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:13px}
+.progress{height:8px;background:#e9edf5;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--blue);width:0}
+.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:750}.secondary{background:#eef2ff;color:#244bd1;border:0;border-radius:12px;padding:11px 14px;font-weight:750}.ghost{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink)}.danger{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:120px}
+.word{font-size:32px;font-weight:850;letter-spacing:-.8px;margin:4px 0}.pos{font-size:12px;color:var(--muted)}.meaning{font-size:19px;font-weight:750;margin:14px 0 5px}.tag{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;background:#edf1f8;color:#46536a;margin:3px 4px 3px 0}.tag.blue{background:#edf1ff;color:#3153cb}.tag.green{background:#e8f7ef;color:#13754d}
+.divider{height:1px;background:var(--line);margin:14px 0}.label{font-size:11px;color:var(--muted);font-weight:850;letter-spacing:.5px;margin-bottom:5px}.example{font-size:16px;font-weight:650}.translation{font-size:13px;color:var(--muted);margin-top:5px}
+input[type=search],select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;color:var(--ink);outline:none}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.wordrow{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);gap:10px}.wordrow:last-child{border:0}.wordrow strong{display:block}.wordrow small{color:var(--muted)}
+.cardface{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.cardface .word{font-size:36px}.answer{width:100%;text-align:left;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.rating{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rating button{font-size:12px;padding:11px 4px}
+.empty{text-align:center;padding:35px 10px;color:var(--muted)}
+.status{padding:10px 12px;border-radius:12px;background:#eef7f2;color:#176b4b;font-size:12px;margin:10px 0}.status.warn{background:#fff5e8;color:#8a5200}
+.nav{display:flex;gap:7px;overflow-x:auto;padding:10px 15px 0}.nav button{white-space:nowrap;font-size:12px;padding:9px 12px}.audio{border:0;background:#edf1ff;color:#244bd1;border-radius:10px;padding:8px 11px;font-weight:750;margin:7px 4px 7px 0}.example-card{padding:12px 0;border-bottom:1px solid var(--line)}.example-card:last-child{border:0}.help{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:#5d687a}
+@media(min-width:600px){main{padding:22px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="topline"><div><div class="brand">My English Vault</div><div class="sub">Daily English · 일상 & 실무 영어</div></div><span class="pill">SAFARI EDITION</span></div>
+ <div class="stats">
+  <div class="stat"><b id="total">100</b><span>전체 단어</span></div>
+  <div class="stat"><b id="due">0</b><span>오늘 복습</span></div>
+  <div class="stat"><b id="learned">0</b><span>학습한 단어</span></div>
+ </div>
+</header>
+<nav class="nav">
+ <button class="ghost" onclick="showTab('home')">홈</button>
+ <button class="ghost" onclick="startStudy('daily')">오늘의 50개</button>
+ <button class="ghost" onclick="showTab('dictionary')">단어 사전</button>
+ <button class="ghost" onclick="showTab('stats')">학습 통계</button>
+ <button class="ghost" onclick="showTab('reading')">오늘의 지문</button>
+ <button class="ghost" onclick="showTab('mypage')">내 데이터</button>
+</nav>
+<main>
+<section id="home" class="view active">
+ <div class="section-title">오늘의 학습</div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center"><b>학습 진행률</b><span class="small muted" id="progressText">0 / 100</span></div>
+  <div class="progress" style="margin:10px 0 7px"><i id="progressBar"></i></div>
+  <div class="small muted">카드를 확인하고 기억 수준을 평가하면 다음 복습 일정이 자동으로 정해집니다.</div>
+  <div class="actions" style="margin-top:15px"><button class="primary" onclick="startStudy('daily')">오늘의 50개 학습</button><button class="secondary" onclick="showTab('reading')">오늘의 지문·대화</button></div><div class="actions" style="margin-top:8px"><button class="ghost" onclick="startStudy('due')">복습만 하기</button><button class="ghost" onclick="startStudy('new')">신규 단어만</button></div>
+ </div>
+ <div class="section-title">학습 현황</div>
+ <div class="panel">
+  <div class="wordrow"><div><strong>마스터한 단어</strong><small>Easy 평가를 연속 3회 받은 단어</small></div><b id="mastered">0</b></div>
+  <div class="wordrow"><div><strong>즐겨찾기</strong><small>다시 보고 싶은 단어</small></div><b id="favorites">0</b></div>
+  <div class="wordrow"><div><strong>누적 복습 횟수</strong><small>평가를 완료한 카드 수</small></div><b id="reviews">0</b></div>
+ <div class="actions"><button class="ghost" onclick="showTab('stats')">단어별 학습 횟수 보기 →</button></div>
+ </div>
+ <div id="storageStatus" class="status">저장소를 확인하고 있습니다…</div>
+ <div class="small muted">학습 기록은 이 Safari 웹사이트의 IndexedDB에 자동 저장됩니다. 브라우저 데이터 삭제나 기기 교체에 대비해 iCloud Drive에 백업해 주세요.</div>
+</section>
+
+<section id="study" class="view">
+ <div class="topline" style="margin-bottom:12px"><button class="ghost" onclick="showTab('home')">← 홈</button><div class="section-title" style="margin:0">플래시카드</div><span class="small muted" id="studyCount"></span></div>
+ <div class="panel cardface">
+  <div class="tag blue" id="studyTag">NEW WORD</div>
+  <div class="word" id="frontWord">Get</div>
+  <div class="pos" id="frontPos">verb</div>
+  <button class="audio" id="wordAudio" onclick="speakText(document.getElementById('frontWord').textContent)">🔊 단어 발음</button>
+  <div id="answerArea" class="answer" hidden></div>
+  <button id="revealBtn" class="primary" style="width:100%;margin-top:22px" onclick="reveal()">정답 확인</button>
+ </div>
+ <div class="rating" id="ratingButtons" hidden>
+  <button class="ghost" onclick="rate(0)">Again<br><small>다시</small></button>
+  <button class="ghost" onclick="rate(1)">Hard<br><small>어려움</small></button>
+  <button class="ghost" onclick="rate(2)">Good<br><small>보통</small></button>
+  <button class="primary" onclick="rate(3)">Easy<br><small>쉬움</small></button>
+ </div>
+ <div class="small muted" style="margin-top:12px">Again: 10분 · Hard: 1일 · Good: 최소 3일 · Easy: 최소 7일을 기준으로 복습 간격을 조정합니다.</div>
+</section>
+
+<section id="dictionary" class="view">
+ <div class="section-title">단어 사전</div>
+ <input id="search" type="search" placeholder="영어, 한국어, 예문 검색" oninput="renderDictionary()">
+ <div class="filters">
+  <select id="catFilter" onchange="renderDictionary()"><option value="">전체 카테고리</option></select>
+  <select id="levelFilter" onchange="renderDictionary()"><option value="">전체 난이도</option><option>초급</option><option>중급</option><option>고급</option></select>
+ </div>
+ <div class="small muted" id="resultCount" style="margin:8px 2px"></div>
+ <div class="panel" id="wordList" style="padding:8px 14px"></div>
+</section>
+
+<section id="stats" class="view">
+ <div class="topline"><button class="ghost" onclick="showTab('home')">← 홈</button><div class="section-title">단어별 학습 횟수</div></div>
+ <div class="panel"><div class="small muted">각 단어를 평가한 누적 횟수입니다. 아직 학습하지 않은 단어도 표시됩니다.</div><div id="statsSummary" style="margin-top:10px"></div></div>
+ <input id="statsSearch" type="search" placeholder="단어 검색" oninput="renderStats()">
+ <div class="panel" id="statsList" style="padding:8px 14px;margin-top:10px"></div>
+</section>
+<section id="reading" class="view">
+ <div class="topline"><button class="ghost" onclick="showTab('home')">← 홈</button><div class="section-title">오늘의 지문 & 대화</div></div>
+ <div class="panel"><div class="tag blue">DAILY READING</div><div id="readingMeta" class="small muted"></div><h3>오늘의 짧은 글</h3><div id="readingText" class="example" style="font-weight:500;line-height:1.8"></div><button class="audio" onclick="speakText(document.getElementById('readingText').innerText)">🔊 지문 듣기</button><div class="translation" id="readingNote"></div><div class="divider"></div><h3>업무 대화 연습</h3><div id="dialogueText" style="line-height:1.8"></div><button class="audio" onclick="speakText(document.getElementById('dialogueText').innerText)">🔊 대화 듣기</button></div>
+ <div class="help">현재는 검수된 물류·업무 지문과 대화를 제공합니다. 오늘의 50개 중 관련 표현을 함께 복습하고, 이후 콘텐츠 팩을 확장해 더 많은 주제를 추가할 예정입니다.</div>
+</section>
+<section id="mypage" class="view">
+ <div class="section-title">내 학습 데이터</div>
+ <div class="panel">
+  <b>iCloud Drive 백업</b>
+  <p class="small muted">아래 버튼으로 학습 기록을 JSON 파일로 내보낸 뒤, iPhone 파일 앱에서 iCloud Drive 폴더에 저장하세요. 복원할 때는 같은 JSON 파일을 선택하면 됩니다.</p>
+  <div class="actions"><button class="primary" onclick="exportBackup()">백업 파일 만들기</button><button class="secondary" onclick="document.getElementById('importFile').click()">백업 복원</button></div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)">
+  <div class="help" style="margin-top:12px"><b>iPhone 저장 순서</b><br>1. '백업 파일 만들기'를 누릅니다.<br>2. Safari의 다운로드 항목에서 JSON 파일을 엽니다.<br>3. 공유 버튼 → '파일에 저장' → iCloud Drive를 선택합니다.<br><br><b>복원 순서</b><br>'백업 복원'을 누르고 iCloud Drive에 보관한 JSON 파일을 선택합니다.</div>
+ </div>
+ <div class="panel">
+  <b>저장소 상태</b>
+  <div id="dbDetails" class="small muted" style="margin-top:8px">IndexedDB 연결 상태 확인 중…</div>
+  <div class="actions" style="margin-top:12px"><button class="ghost" onclick="requestPersistence()">저장 공간 보존 요청</button><button class="ghost" onclick="exportBackup()">지금 백업</button></div>
+  <p class="small muted">보존 요청은 브라우저에 저장 공간의 우선 보존을 요청하는 기능이며, 영구 보존을 보장하지는 않습니다.</p>
+ </div>
+ <div class="panel">
+  <b>학습 설정 및 안내</b>
+  <p class="small muted">단어 콘텐츠는 HTML에 포함되어 있어 오프라인 접속이 가능한 환경에서는 네트워크 없이도 표시할 수 있습니다. 다만 이번 버전은 일반 웹사이트 방식이며, 별도 오프라인 캐시(PWA)는 적용하지 않았습니다.</p>
+  <button class="ghost danger" onclick="resetProgress()">학습 기록 초기화</button>
+ </div>
+</section>
+</main>
+</div>
+<script>
+const WORDS = [{"id":1,"word":"get","pos":"verb","meaning":"얻다, 받다, 도착하다, 이해하다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"get ready / get better / get along","example":"I get what you mean.","translation":"무슨 말인지 이해해.","type":"핵심","extraExamples":["I finally got the chance to speak with the manager.","It took me a while to get used to the new system."]},{"id":2,"word":"take","pos":"verb","meaning":"가져가다, 걸리다, 받아들이다, 맡다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"take action / take responsibility / take time","example":"It takes about an hour to get there.","translation":"거기까지 가는 데 약 한 시간이 걸려.","type":"핵심","extraExamples":["Could you take a look at the updated report?","We need to take the delivery schedule into account."]},{"id":3,"word":"make","pos":"verb","meaning":"만들다, ~하게 하다, 이루다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"make a decision / make sure / make progress","example":"We need to make a decision today.","translation":"우리는 오늘 결정을 내려야 해.","type":"핵심","extraExamples":["Let's make sure everyone understands the new process.","The team made significant progress this month."]},{"id":4,"word":"keep","pos":"verb","meaning":"유지하다, 계속하다, 보관하다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"keep in touch / keep doing / keep track of","example":"Please keep me updated.","translation":"계속 진행 상황을 알려줘.","type":"핵심","extraExamples":["We need to keep the inventory records up to date.","Please keep in mind that the deadline may change."]},{"id":5,"word":"hold","pos":"verb","meaning":"잡다, 개최하다, 보류하다, 유지하다","category":"일상·핵심","level":"중급","importance":"핵심","collocations":"hold a meeting / hold on / put on hold","example":"The meeting will be held tomorrow.","translation":"회의는 내일 열릴 거야.","type":"핵심","extraExamples":["Can you hold the shipment until we confirm the quantity?","We held a brief meeting to discuss the issue."]},{"id":6,"word":"set","pos":"verb","meaning":"놓다, 설정하다, 정하다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"set a goal / set up / set a date","example":"Have you set a date for the meeting?","translation":"회의 날짜를 정했어?","type":"핵심","extraExamples":["I set up a meeting with the warehouse team.","We need to set a clear priority for each task."]},{"id":7,"word":"run","pos":"verb","meaning":"달리다, 운영하다, 작동하다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"run a business / run out of / run smoothly","example":"The warehouse runs around the clock.","translation":"그 창고는 24시간 운영돼.","type":"핵심","extraExamples":["The system is running more smoothly after the update.","We ran into an issue during the inbound process."]},{"id":8,"word":"come","pos":"verb","meaning":"오다, 발생하다, ~하게 되다","category":"일상·핵심","level":"초급","importance":"핵심","collocations":"come up / come across / come from","example":"Something unexpected came up.","translation":"예상치 못한 일이 생겼어.","type":"핵심"},{"id":9,"word":"figure out","pos":"phrasal verb","meaning":"이해하다, 알아내다, 해결하다","category":"일상·표현","level":"중급","importance":"핵심","collocations":"figure out how / figure out why","example":"We need to figure out what went wrong.","translation":"무엇이 잘못됐는지 알아내야 해.","type":"핵심","extraExamples":["I'm trying to figure out why the stock level is incorrect.","We need to figure out how to reduce the lead time."]},{"id":10,"word":"find out","pos":"phrasal verb","meaning":"알아내다, 확인하다","category":"일상·표현","level":"초급","importance":"일반","collocations":"find out about / find out whether","example":"I'll find out when the shipment arrives.","translation":"화물이 언제 도착하는지 확인해 볼게.","type":"일반","extraExamples":["I'll find out whether the parts are available locally.","We need to find out what caused the discrepancy."]},{"id":11,"word":"turn out","pos":"phrasal verb","meaning":"결국 ~로 드러나다, 판명되다","category":"일상·표현","level":"중급","importance":"핵심","collocations":"turn out to be / as it turns out","example":"The issue turned out to be minor.","translation":"그 문제는 알고 보니 사소한 것이었어.","type":"핵심","extraExamples":["The delay turned out to be caused by a supplier issue.","It turned out that the actual quantity was different."]},{"id":12,"word":"put off","pos":"phrasal verb","meaning":"연기하다, 미루다","category":"일상·표현","level":"중급","importance":"핵심","collocations":"put off a meeting / put it off","example":"We had to put off the launch.","translation":"우리는 출시를 연기해야 했어.","type":"핵심","extraExamples":["They decided to put off the meeting until Friday.","We can't put off the inventory adjustment any longer."]},{"id":13,"word":"run out of","pos":"phrasal verb","meaning":"~을 다 써버리다, 바닥나다","category":"일상·표현","level":"중급","importance":"핵심","collocations":"run out of stock / time / space","example":"We've run out of packing materials.","translation":"포장 자재가 다 떨어졌어.","type":"핵심","extraExamples":["We may run out of space if the shipment arrives today.","The warehouse ran out of packing materials yesterday."]},{"id":14,"word":"take over","pos":"phrasal verb","meaning":"인수하다, 넘겨받다, 대신 맡다","category":"일상·표현·비즈니스","level":"중급","importance":"핵심","collocations":"take over a business / responsibility","example":"She will take over the project next week.","translation":"그녀가 다음 주에 프로젝트를 넘겨받을 거야.","type":"핵심","extraExamples":["I'll take over the report while she's away.","The new team will take over warehouse operations next month."]},{"id":15,"word":"look into","pos":"phrasal verb","meaning":"조사하다, 살펴보다","category":"일상·표현·비즈니스","level":"중급","importance":"핵심","collocations":"look into an issue / complaint","example":"We're looking into the delivery delay.","translation":"배송 지연 문제를 조사하고 있어.","type":"핵심","extraExamples":["Our team is looking into the cause of the shortage.","Could you look into the status of the pending orders?"]},{"id":16,"word":"carry out","pos":"phrasal verb","meaning":"수행하다, 실시하다","category":"비즈니스·표현","level":"중급","importance":"핵심","collocations":"carry out a task / inspection","example":"The team carried out a stock count.","translation":"팀이 재고 실사를 실시했어.","type":"핵심","extraExamples":["We will carry out a cycle count this afternoon.","The team carried out the inspection in line with the procedure."]},{"id":17,"word":"deal with","pos":"phrasal verb","meaning":"처리하다, 대처하다, 다루다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"deal with a problem / customer","example":"I'll deal with the issue right away.","translation":"그 문제는 내가 바로 처리할게.","type":"핵심","extraExamples":["Who will deal with the delivery discrepancy?","We need to deal with the backlog before the next shipment arrives."]},{"id":18,"word":"come up with","pos":"phrasal verb","meaning":"생각해 내다, 제안하다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"come up with an idea / solution","example":"We need to come up with a better plan.","translation":"더 나은 계획을 생각해 내야 해.","type":"핵심","extraExamples":["Can we come up with a more efficient picking process?","She came up with a practical way to improve throughput."]},{"id":19,"word":"reliable","pos":"adjective","meaning":"믿을 수 있는, 신뢰할 만한","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"reliable supplier / source / service","example":"We need a reliable supplier.","translation":"우리는 신뢰할 수 있는 공급업체가 필요해.","type":"일반","extraExamples":["We are looking for a reliable logistics partner.","The report is based on a reliable source of information."]},{"id":20,"word":"available","pos":"adjective","meaning":"이용 가능한, 시간이 되는, 재고가 있는","category":"일상·비즈니스·물류","level":"초급","importance":"핵심","collocations":"available stock / available time","example":"Is this item available in stock?","translation":"이 품목은 재고가 있나요?","type":"핵심","extraExamples":["The parts should be available by the end of the week.","Is there enough available capacity to handle the order?"]},{"id":21,"word":"appropriate","pos":"adjective","meaning":"적절한, 알맞은","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"appropriate action / method","example":"Please use the appropriate form.","translation":"적절한 양식을 사용해 주세요.","type":"일반"},{"id":22,"word":"specific","pos":"adjective","meaning":"구체적인, 특정한","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"specific reason / date / requirement","example":"Could you give me a specific example?","translation":"구체적인 예를 들어주시겠어요?","type":"핵심"},{"id":23,"word":"consistent","pos":"adjective","meaning":"일관된, 지속적인","category":"비즈니스·핵심","level":"중급","importance":"핵심","collocations":"consistent results / quality","example":"We need to maintain consistent quality.","translation":"일관된 품질을 유지해야 해.","type":"핵심","extraExamples":["Please use a consistent method when recording adjustments.","Demand has remained consistent over the past few weeks."]},{"id":24,"word":"efficient","pos":"adjective","meaning":"효율적인","category":"비즈니스·물류","level":"중급","importance":"일반","collocations":"efficient process / operation","example":"This is a more efficient way to manage inventory.","translation":"이것은 재고를 관리하는 더 효율적인 방법이야.","type":"일반","extraExamples":["We need a more efficient way to allocate inventory.","The new layout makes the picking process more efficient."]},{"id":25,"word":"effective","pos":"adjective","meaning":"효과적인","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"effective solution / communication","example":"We need an effective solution.","translation":"효과적인 해결책이 필요해.","type":"일반"},{"id":26,"word":"significant","pos":"adjective","meaning":"상당한, 중요한","category":"비즈니스","level":"중급","importance":"핵심","collocations":"significant increase / impact","example":"We saw a significant increase in demand.","translation":"수요가 상당히 증가했어.","type":"핵심"},{"id":27,"word":"likely","pos":"adjective/adverb","meaning":"가능성이 있는, 아마","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"be likely to / most likely","example":"The shipment is likely to arrive tomorrow.","translation":"화물은 내일 도착할 가능성이 높아.","type":"일반"},{"id":28,"word":"concern","pos":"noun/verb","meaning":"우려, 걱정; 관련되다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"raise a concern / be concerned about","example":"My main concern is the delivery schedule.","translation":"내 가장 큰 우려는 배송 일정이야.","type":"핵심","extraExamples":["One concern is that the shipment may arrive late.","Please let me know if you have any concerns about the plan."]},{"id":29,"word":"issue","pos":"noun/verb","meaning":"문제, 쟁점, 사안; 발행하다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"address an issue / issue a document","example":"We need to resolve this issue quickly.","translation":"이 문제를 신속히 해결해야 해.","type":"핵심","extraExamples":["We are working to resolve the issue as soon as possible.","There seems to be an issue with the inventory data."]},{"id":30,"word":"matter","pos":"noun/verb","meaning":"문제, 사안; 중요하다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"matter to someone / a serious matter","example":"What matters most is customer satisfaction.","translation":"가장 중요한 것은 고객 만족이야.","type":"핵심"},{"id":31,"word":"subject","pos":"noun/adjective","meaning":"주제, 대상, 과목; ~의 영향을 받는","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"subject to approval / subject of discussion","example":"The plan is subject to approval.","translation":"그 계획은 승인을 받아야 해.","type":"핵심"},{"id":32,"word":"settle","pos":"verb","meaning":"정착하다, 해결하다, 합의하다, 정산하다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"settle an issue / dispute / payment","example":"We need to settle the payment by Friday.","translation":"금요일까지 대금을 정산해야 해.","type":"핵심"},{"id":33,"word":"acquire","pos":"verb","meaning":"획득하다, 습득하다, 인수하다","category":"비즈니스·핵심","level":"중급","importance":"중요","collocations":"acquire a company / skill / asset","example":"The company acquired a local distributor.","translation":"회사는 현지 유통업체를 인수했어.","type":"핵심","extraExamples":["The company plans to acquire a local logistics provider.","We need to acquire a better understanding of the process."]},{"id":34,"word":"obtain","pos":"verb","meaning":"얻다, 입수하다","category":"비즈니스","level":"중급","importance":"중요","collocations":"obtain approval / permission","example":"We need to obtain approval first.","translation":"먼저 승인을 받아야 해.","type":"핵심"},{"id":35,"word":"ensure","pos":"verb","meaning":"확실히 하다, 보장하다","category":"비즈니스·물류","level":"중급","importance":"핵심","collocations":"ensure safety / accuracy / compliance","example":"Please ensure that all items are labeled.","translation":"모든 품목에 라벨이 부착됐는지 확인해 주세요.","type":"핵심","extraExamples":["Please ensure that all quantities are recorded correctly.","We need to ensure a smooth transition to the new system."]},{"id":36,"word":"require","pos":"verb","meaning":"요구하다, 필요로 하다","category":"비즈니스","level":"중급","importance":"중요","collocations":"require approval / maintenance","example":"This process requires additional checks.","translation":"이 절차에는 추가 점검이 필요해.","type":"핵심"},{"id":37,"word":"expect","pos":"verb","meaning":"기대하다, 예상하다","category":"일상·비즈니스","level":"초급","importance":"일반","collocations":"expect a delay / expect someone to","example":"We expect the order to arrive today.","translation":"주문이 오늘 도착할 것으로 예상해.","type":"일반"},{"id":38,"word":"remain","pos":"verb","meaning":"남아 있다, 계속 ~인 상태이다","category":"일상·비즈니스","level":"중급","importance":"중요","collocations":"remain unchanged / remain available","example":"The quantity remains unchanged.","translation":"수량은 변동이 없어.","type":"핵심"},{"id":39,"word":"reduce","pos":"verb","meaning":"줄이다, 감소시키다","category":"비즈니스·물류","level":"초급","importance":"일반","collocations":"reduce costs / lead time","example":"We need to reduce transportation costs.","translation":"운송비를 줄여야 해.","type":"일반","extraExamples":["We are trying to reduce excess inventory.","The new process should reduce the time required for packing."]},{"id":40,"word":"prevent","pos":"verb","meaning":"막다, 예방하다","category":"일상·비즈니스","level":"중급","importance":"중요","collocations":"prevent errors / accidents","example":"This check helps prevent picking errors.","translation":"이 점검은 피킹 오류를 예방하는 데 도움이 돼.","type":"핵심"},{"id":41,"word":"avoid","pos":"verb","meaning":"피하다, 방지하다","category":"일상·비즈니스","level":"초급","importance":"일반","collocations":"avoid delays / mistakes","example":"We should avoid unnecessary handling.","translation":"불필요한 취급을 피해야 해.","type":"일반"},{"id":42,"word":"manage","pos":"verb","meaning":"관리하다, 해내다","category":"일상·비즈니스","level":"초급","importance":"핵심","collocations":"manage inventory / manage to do","example":"We managed to meet the deadline.","translation":"우리는 마감일을 맞출 수 있었어.","type":"핵심"},{"id":43,"word":"handle","pos":"verb/noun","meaning":"다루다, 처리하다; 손잡이","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"handle a request / complaint","example":"Who will handle the customer request?","translation":"고객 요청은 누가 처리할 거야?","type":"핵심"},{"id":44,"word":"confirm","pos":"verb","meaning":"확인하다, 확정하다","category":"일상·비즈니스·물류","level":"초급","importance":"일반","collocations":"confirm a booking / quantity","example":"Please confirm the delivery date.","translation":"배송 날짜를 확인해 주세요.","type":"일반","extraExamples":["Please confirm the dispatch date with the carrier.","Can you confirm whether the adjustment has been completed?"]},{"id":45,"word":"update","pos":"verb/noun","meaning":"갱신하다, 최신 정보를 주다; 최신 정보","category":"일상·비즈니스","level":"초급","importance":"일반","collocations":"keep someone updated / status update","example":"I'll update you once I hear back.","translation":"답변을 받으면 알려줄게.","type":"일반"},{"id":46,"word":"pending","pos":"adjective","meaning":"미결인, 보류 중인, 처리 대기 중인","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"pending approval / order / issue","example":"The order is still pending.","translation":"주문은 아직 처리 대기 중이야.","type":"핵심","extraExamples":["There are still several pending orders in the system.","I'll follow up on the pending approval tomorrow."]},{"id":47,"word":"actual","pos":"adjective","meaning":"실제의, 실재하는","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"actual quantity / actual performance","example":"Please compare the planned and actual quantities.","translation":"계획 수량과 실제 수량을 비교해 주세요.","type":"핵심"},{"id":48,"word":"performance","pos":"noun","meaning":"실적, 성과, 성능","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"operational performance / performance data","example":"We review warehouse performance every week.","translation":"우리는 매주 창고 운영 실적을 검토해.","type":"핵심"},{"id":49,"word":"inventory","pos":"noun","meaning":"재고, 재고 자산","category":"물류·비즈니스","level":"중급","importance":"핵심","collocations":"inventory level / inventory accuracy","example":"We need to improve inventory accuracy.","translation":"재고 정확도를 개선해야 해.","type":"핵심","extraExamples":["We need to check the inventory before placing another order.","Inventory levels should reflect the actual stock on hand."]},{"id":50,"word":"stock","pos":"noun/verb","meaning":"재고, 비축품; 비축하다","category":"일상·물류","level":"초급","importance":"핵심","collocations":"in stock / out of stock / safety stock","example":"This part is currently out of stock.","translation":"이 부품은 현재 재고가 없어.","type":"핵심"},{"id":51,"word":"shipment","pos":"noun","meaning":"선적 화물, 발송 물량","category":"물류","level":"중급","importance":"중요","collocations":"track a shipment / shipment status","example":"The shipment was delayed at customs.","translation":"화물이 세관에서 지연됐어.","type":"핵심","extraExamples":["The shipment is scheduled to arrive at the distribution center tomorrow.","Please share the shipment details with the receiving team."]},{"id":52,"word":"delivery","pos":"noun","meaning":"배송, 배달, 인도","category":"일상·물류","level":"초급","importance":"일반","collocations":"delivery date / delivery address","example":"The delivery is scheduled for Monday.","translation":"배송은 월요일로 예정돼 있어.","type":"일반"},{"id":53,"word":"warehouse","pos":"noun","meaning":"창고, 물류센터","category":"물류","level":"초급","importance":"일반","collocations":"warehouse operation / warehouse capacity","example":"The warehouse operates 24 hours a day.","translation":"창고는 하루 24시간 운영돼.","type":"일반","extraExamples":["The warehouse has limited capacity during peak season.","All inbound parts are inspected before they are stored in the warehouse."]},{"id":54,"word":"inbound","pos":"adjective/noun","meaning":"입고의, 들어오는 물류","category":"물류","level":"중급","importance":"중요","collocations":"inbound process / inbound shipment","example":"The inbound team checks the received goods.","translation":"입고팀이 입고된 물품을 확인해.","type":"핵심"},{"id":55,"word":"outbound","pos":"adjective/noun","meaning":"출고의, 외부로 나가는 물류","category":"물류","level":"중급","importance":"중요","collocations":"outbound process / outbound order","example":"Outbound orders must be packed by noon.","translation":"출고 주문은 정오까지 포장해야 해.","type":"핵심"},{"id":56,"word":"dispatch","pos":"verb/noun","meaning":"발송하다, 파견하다; 발송","category":"물류·비즈니스","level":"중급","importance":"중요","collocations":"dispatch an order / dispatch area","example":"The order will be dispatched this afternoon.","translation":"주문은 오늘 오후 발송될 거야.","type":"핵심"},{"id":57,"word":"pick","pos":"verb","meaning":"고르다, 집다, 피킹하다","category":"일상·물류","level":"초급","importance":"일반","collocations":"pick an item / picking list","example":"The operator picked the wrong part.","translation":"작업자가 잘못된 부품을 피킹했어.","type":"일반"},{"id":58,"word":"pack","pos":"verb","meaning":"포장하다, 짐을 싸다","category":"일상·물류","level":"초급","importance":"일반","collocations":"pack an order / packing material","example":"Please pack the items separately.","translation":"품목을 각각 포장해 주세요.","type":"일반"},{"id":59,"word":"quantity","pos":"noun","meaning":"수량","category":"비즈니스·물류","level":"초급","importance":"일반","collocations":"ordered quantity / actual quantity","example":"The actual quantity does not match the order.","translation":"실제 수량이 주문과 일치하지 않아.","type":"일반"},{"id":60,"word":"shortage","pos":"noun","meaning":"부족, 결품","category":"물류·비즈니스","level":"중급","importance":"중요","collocations":"stock shortage / labor shortage","example":"We reported a shortage of five units.","translation":"5개 부족을 보고했어.","type":"핵심"},{"id":61,"word":"surplus","pos":"noun/adjective","meaning":"잉여, 초과분; 초과한","category":"물류·비즈니스","level":"중급","importance":"중요","collocations":"surplus inventory / surplus stock","example":"We need to review the surplus inventory.","translation":"초과 재고를 검토해야 해.","type":"핵심"},{"id":62,"word":"lead time","pos":"noun","meaning":"소요 기간, 리드타임","category":"물류·비즈니스","level":"중급","importance":"핵심","collocations":"reduce lead time / supplier lead time","example":"The supplier's lead time is six weeks.","translation":"공급업체의 리드타임은 6주야.","type":"핵심","extraExamples":["The supplier is trying to shorten the lead time.","Please consider the lead time when setting the replenishment point."]},{"id":63,"word":"allocate","pos":"verb","meaning":"할당하다, 배분하다","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"allocate inventory / resources","example":"We allocated the available stock to dealers.","translation":"가용 재고를 딜러들에게 배분했어.","type":"핵심"},{"id":64,"word":"replenish","pos":"verb","meaning":"보충하다, 재입고하다","category":"물류","level":"중급","importance":"중요","collocations":"replenish stock / inventory","example":"The system triggers an order to replenish stock.","translation":"시스템이 재고 보충 주문을 발생시켜.","type":"핵심"},{"id":65,"word":"discrepancy","pos":"noun","meaning":"불일치, 차이","category":"비즈니스·물류","level":"고급","importance":"중요","collocations":"quantity discrepancy / data discrepancy","example":"We found a discrepancy between the records and the physical count.","translation":"장부 기록과 실물 재고 사이의 불일치를 발견했어.","type":"핵심"},{"id":66,"word":"adjustment","pos":"noun","meaning":"조정, 수정, 재고 조정","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"inventory adjustment / price adjustment","example":"An inventory adjustment is required.","translation":"재고 조정이 필요해.","type":"핵심"},{"id":67,"word":"cycle count","pos":"noun","meaning":"순환 실사, 주기적 재고 조사","category":"물류","level":"중급","importance":"중요","collocations":"conduct a cycle count / cycle count accuracy","example":"We conduct cycle counts every month.","translation":"우리는 매월 순환 실사를 실시해.","type":"핵심","extraExamples":["We conduct a cycle count every week to improve inventory accuracy.","The cycle count revealed a discrepancy in one storage location."]},{"id":68,"word":"backlog","pos":"noun","meaning":"밀린 업무, 미처리 물량","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"order backlog / backlog of requests","example":"The team is working to clear the backlog.","translation":"팀은 밀린 업무를 처리하고 있어.","type":"핵심"},{"id":69,"word":"throughput","pos":"noun","meaning":"처리량, 처리 능력","category":"물류·비즈니스","level":"고급","importance":"중요","collocations":"warehouse throughput / hourly throughput","example":"The new layout increased warehouse throughput.","translation":"새 레이아웃으로 창고 처리량이 증가했어.","type":"핵심"},{"id":70,"word":"capacity","pos":"noun","meaning":"수용 능력, 용량, 생산 능력","category":"일상·비즈니스·물류","level":"중급","importance":"중요","collocations":"storage capacity / production capacity","example":"The warehouse is operating at full capacity.","translation":"창고가 최대 수용 능력으로 운영되고 있어.","type":"핵심"},{"id":71,"word":"compliance","pos":"noun","meaning":"규정 준수, 컴플라이언스","category":"비즈니스·물류","level":"고급","importance":"중요","collocations":"regulatory compliance / ensure compliance","example":"All operations must comply with safety regulations.","translation":"모든 작업은 안전 규정을 준수해야 해.","type":"핵심"},{"id":72,"word":"coordinate","pos":"verb","meaning":"조율하다, 조정하다","category":"비즈니스","level":"중급","importance":"중요","collocations":"coordinate with a team / coordinate delivery","example":"I'll coordinate with the local team.","translation":"현지 팀과 조율할게.","type":"핵심","extraExamples":["We need to coordinate with the carrier before dispatch.","The inbound and outbound teams coordinated the schedule."]},{"id":73,"word":"prioritize","pos":"verb","meaning":"우선순위를 정하다","category":"일상·비즈니스","level":"중급","importance":"중요","collocations":"prioritize tasks / urgent orders","example":"We need to prioritize urgent orders.","translation":"긴급 주문을 우선 처리해야 해.","type":"핵심"},{"id":74,"word":"clarify","pos":"verb","meaning":"명확히 하다, 분명히 설명하다","category":"일상·비즈니스","level":"중급","importance":"중요","collocations":"clarify a point / clarify requirements","example":"Could you clarify the requirements?","translation":"요구사항을 명확히 설명해 주시겠어요?","type":"핵심"},{"id":75,"word":"address","pos":"verb/noun","meaning":"다루다, 해결하려고 조치하다; 주소","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"address an issue / address a concern","example":"We need to address the root cause.","translation":"근본 원인을 다뤄야 해.","type":"핵심","extraExamples":["We need to address the shortage before it affects dealer orders.","The report addresses several issues in the current process."]},{"id":76,"word":"resolve","pos":"verb","meaning":"해결하다, 결의하다","category":"비즈니스","level":"중급","importance":"중요","collocations":"resolve a problem / conflict","example":"The team resolved the issue within a day.","translation":"팀은 하루 안에 문제를 해결했어.","type":"핵심"},{"id":77,"word":"postpone","pos":"verb","meaning":"연기하다, 뒤로 미루다","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"postpone a meeting / decision","example":"The meeting has been postponed until Friday.","translation":"회의가 금요일로 연기됐어.","type":"일반"},{"id":78,"word":"proceed","pos":"verb","meaning":"진행하다, 계속하다","category":"비즈니스","level":"중급","importance":"중요","collocations":"proceed with / proceed to","example":"We can proceed with the next step.","translation":"다음 단계로 진행해도 돼.","type":"핵심"},{"id":79,"word":"eventually","pos":"adverb","meaning":"결국, 마침내","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"eventually happen / eventually lead to","example":"We eventually found the source of the error.","translation":"우리는 결국 오류의 원인을 찾아냈어.","type":"일반"},{"id":80,"word":"apparently","pos":"adverb","meaning":"보아하니, 듣자 하니, 겉보기에는","category":"일상","level":"중급","importance":"중요","collocations":"apparently true / apparently unaware","example":"Apparently, the schedule has changed.","translation":"듣자 하니 일정이 바뀌었대.","type":"핵심"},{"id":81,"word":"roughly","pos":"adverb","meaning":"대략, 대충","category":"일상·비즈니스","level":"중급","importance":"일반","collocations":"roughly estimate / roughly 100 units","example":"The process takes roughly two days.","translation":"그 절차는 대략 이틀 걸려.","type":"일반"},{"id":82,"word":"otherwise","pos":"adverb","meaning":"그렇지 않으면, 다른 방식으로","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"unless otherwise stated / otherwise","example":"Please submit it today; otherwise, it may be delayed.","translation":"오늘 제출해 줘. 그렇지 않으면 지연될 수 있어.","type":"핵심"},{"id":83,"word":"whereas","pos":"conjunction","meaning":"반면에, ~인 데 비해","category":"비즈니스","level":"고급","importance":"중요","collocations":"A whereas B","example":"The first site handles inbound, whereas the second handles outbound.","translation":"첫 번째 거점은 입고를, 두 번째 거점은 출고를 담당해.","type":"핵심"},{"id":84,"word":"unless","pos":"conjunction","meaning":"~하지 않는 한, ~이 아니라면","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"unless otherwise agreed / unless you","example":"We cannot ship the order unless payment is confirmed.","translation":"결제가 확인되지 않으면 주문을 발송할 수 없어.","type":"핵심"},{"id":85,"word":"in line with","pos":"phrase","meaning":"~에 부합하여, ~와 일치하게","category":"비즈니스","level":"중급","importance":"중요","collocations":"in line with policy / expectations","example":"The plan is in line with our business goals.","translation":"그 계획은 우리의 사업 목표에 부합해.","type":"핵심"},{"id":86,"word":"as long as","pos":"phrase","meaning":"~하는 한, ~라면","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"as long as + clause","example":"You can use the system as long as you have access.","translation":"접근 권한이 있는 한 시스템을 사용할 수 있어.","type":"핵심"},{"id":87,"word":"in terms of","pos":"phrase","meaning":"~의 측면에서, ~에 관해서","category":"비즈니스","level":"중급","importance":"중요","collocations":"in terms of cost / quality / time","example":"In terms of cost, this option is better.","translation":"비용 측면에서는 이 선택지가 더 나아.","type":"핵심"},{"id":88,"word":"on behalf of","pos":"phrase","meaning":"~을 대신하여, ~를 대표하여","category":"비즈니스","level":"중급","importance":"중요","collocations":"on behalf of the team / company","example":"I'm writing on behalf of the logistics team.","translation":"물류팀을 대표하여 연락드립니다.","type":"핵심"},{"id":89,"word":"follow up","pos":"phrasal verb","meaning":"후속 조치하다, 진행 상황을 확인하다","category":"비즈니스","level":"중급","importance":"핵심","collocations":"follow up on a request / with someone","example":"I'll follow up on this request tomorrow.","translation":"내일 이 요청의 진행 상황을 확인할게.","type":"핵심","extraExamples":["I'll follow up with the supplier and get back to you.","Please follow up on the pending issue by tomorrow."]},{"id":90,"word":"keep in mind","pos":"phrase","meaning":"명심하다, 염두에 두다","category":"일상·비즈니스","level":"중급","importance":"중요","collocations":"keep in mind that / keep something in mind","example":"Please keep the deadline in mind.","translation":"마감일을 염두에 둬 주세요.","type":"핵심"},{"id":91,"word":"make sense","pos":"phrase","meaning":"말이 되다, 이해가 되다","category":"일상·비즈니스","level":"초급","importance":"핵심","collocations":"That makes sense / make sense of","example":"Does this explanation make sense?","translation":"이 설명이 이해돼?","type":"핵심"},{"id":92,"word":"get back to","pos":"phrasal verb","meaning":"~에게 다시 연락하다, 답변하다","category":"일상·비즈니스","level":"중급","importance":"중요","collocations":"get back to someone / with an answer","example":"I'll get back to you by the end of the day.","translation":"오늘 업무가 끝날 때까지 답변드릴게.","type":"핵심"},{"id":93,"word":"be supposed to","pos":"phrase","meaning":"~하기로 되어 있다, ~해야 한다","category":"일상·비즈니스","level":"중급","importance":"핵심","collocations":"be supposed to do","example":"The shipment is supposed to arrive tomorrow.","translation":"화물은 내일 도착하기로 되어 있어.","type":"핵심"},{"id":94,"word":"end up","pos":"phrasal verb","meaning":"결국 ~하게 되다","category":"일상","level":"중급","importance":"중요","collocations":"end up doing / end up with","example":"We ended up changing the entire process.","translation":"우리는 결국 전체 절차를 바꾸게 됐어.","type":"핵심"},{"id":95,"word":"substantial","pos":"adjective","meaning":"상당한, 실질적인, 중요한 규모의","category":"비즈니스","level":"고급","importance":"확장","collocations":"substantial improvement / amount","example":"The project delivered substantial cost savings.","translation":"그 프로젝트는 상당한 비용 절감 효과를 냈어.","type":"일반"},{"id":96,"word":"facilitate","pos":"verb","meaning":"촉진하다, 용이하게 하다","category":"비즈니스","level":"고급","importance":"확장","collocations":"facilitate communication / process","example":"The new tool facilitates communication between teams.","translation":"새 도구는 팀 간 의사소통을 원활하게 해.","type":"일반"},{"id":97,"word":"assess","pos":"verb","meaning":"평가하다, 판단하다","category":"비즈니스","level":"중급","importance":"중요","collocations":"assess performance / risk","example":"We need to assess the impact before making a change.","translation":"변경하기 전에 영향을 평가해야 해.","type":"핵심"},{"id":98,"word":"sustain","pos":"verb","meaning":"유지하다, 지속하다, 감당하다","category":"비즈니스","level":"고급","importance":"확장","collocations":"sustain growth / performance","example":"It is difficult to sustain this level of growth.","translation":"이 정도의 성장세를 지속하기는 어려워.","type":"일반"},{"id":99,"word":"mitigate","pos":"verb","meaning":"완화하다, 경감하다","category":"비즈니스·물류","level":"고급","importance":"확장","collocations":"mitigate risk / impact","example":"We introduced controls to mitigate the risk.","translation":"위험을 완화하기 위해 통제 절차를 도입했어.","type":"일반"},{"id":100,"word":"optimize","pos":"verb","meaning":"최적화하다, 가장 효율적으로 만들다","category":"비즈니스·물류","level":"중급","importance":"중요","collocations":"optimize a process / route / inventory","example":"We are looking for ways to optimize warehouse operations.","translation":"창고 운영을 최적화할 방법을 찾고 있어.","type":"핵심","extraExamples":["We need to optimize the warehouse layout to improve throughput.","The team is looking for ways to optimize inventory allocation."]}];
+const DB_NAME='MyEnglishVaultDB', DB_VERSION=1, STORE='progress';
+let db=null, progress={}, queue=[], current=null, studyMode='new', ready=false, dailyIds=[];
+
+function openDatabase(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('IndexedDB를 사용할 수 없습니다.'));return}
+  const req=indexedDB.open(DB_NAME,DB_VERSION);
+  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'wordId'})};
+  req.onsuccess=()=>{db=req.result;db.onversionchange=()=>db.close();resolve(db)};
+  req.onerror=()=>reject(req.error||new Error('데이터베이스를 열지 못했습니다.'));
+  req.onblocked=()=>reject(new Error('다른 탭에서 데이터베이스를 사용 중입니다. 다른 단어장 탭을 닫고 다시 시도해 주세요.'));
+ });
+}
+function dbGetAll(){
+ return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});
+}
+function dbPut(record){
+ return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(record);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('저장 실패'))});
+}
+function dbReplaceAll(records){
+ return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);store.clear();records.forEach(r=>store.put(r));tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('복원 실패'))});
+}
+function normalizeRecord(id,s){return {wordId:Number(id),reviews:Number(s.reviews)||0,interval:Number(s.interval)||0,due:Number(s.due)||0,ease:Number(s.ease)||2.5,streak:Number(s.streak)||0,favorite:!!s.favorite,mastered:!!s.mastered}}
+async function init(){
+ try{
+  await openDatabase();
+  const records=await dbGetAll();records.forEach(r=>{const id=r.wordId;delete r.wordId;progress[id]=r});
+  ready=true;
+  document.getElementById('storageStatus').textContent='IndexedDB 연결 완료 · 학습 기록 자동 저장';
+  document.getElementById('storageStatus').className='status';
+  document.getElementById('dbDetails').textContent='정상 연결 · '+records.length+'개 단어의 학습 기록이 저장되어 있습니다.';
+  if(navigator.storage&&navigator.storage.persist){try{const p=await navigator.storage.persisted();if(!p)document.getElementById('dbDetails').textContent+=' · 저장 공간 보존 요청 가능'}catch(e){}}
+ }catch(e){
+  ready=false;document.getElementById('storageStatus').textContent='저장소 연결 실패: '+e.message;
+  document.getElementById('storageStatus').className='status warn';
+  document.getElementById('dbDetails').textContent='IndexedDB 연결 실패. Safari에서 일반 탐색 모드로 접속했는지 확인해 주세요.';
+ }
+ updateStats();renderDictionary();renderStats();
+}
+function state(id){return progress[id]||{reviews:0,interval:0,due:0,ease:2.5,streak:0,favorite:false,mastered:false}}
+async function saveRecord(id,s){
+ if(!ready){alert('저장소에 연결되지 않았습니다. 학습 기록을 변경하기 전에 Safari 상태를 확인해 주세요.');return false}
+ progress[id]=s;
+ try{await dbPut({wordId:Number(id),...s});updateStats();return true}
+ catch(e){alert('학습 기록 저장에 실패했습니다: '+e.message);return false}
+}
+function updateStats(){
+ const now=Date.now(), learned=WORDS.filter(w=>state(w.id).reviews>0).length;
+ const due=WORDS.filter(w=>state(w.id).reviews>0&&state(w.id).due<=now).length;
+ const mastered=WORDS.filter(w=>state(w.id).mastered).length,fav=WORDS.filter(w=>state(w.id).favorite).length;
+ const reviews=WORDS.reduce((sum,w)=>sum+state(w.id).reviews,0);
+ document.getElementById('total').textContent=WORDS.length;document.getElementById('due').textContent=due;
+ document.getElementById('learned').textContent=learned;document.getElementById('mastered').textContent=mastered;
+ document.getElementById('favorites').textContent=fav;document.getElementById('reviews').textContent=reviews;
+ document.getElementById('progressText').textContent=learned+' / '+WORDS.length;
+ document.getElementById('progressBar').style.width=(learned/WORDS.length*100)+'%';
+}
+function showTab(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');
+ if(id==='dictionary')renderDictionary();if(id==='mypage')refreshDbDetails();if(id==='stats')renderStats();if(id==='reading')renderReading();updateStats();
+}
+function refreshDbDetails(){if(ready)document.getElementById('dbDetails').textContent='정상 연결 · '+Object.keys(progress).length+'개 단어의 학습 기록이 저장되어 있습니다.'}
+function dayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function makeDailySet(){
+ const key='mev-daily-'+dayKey();try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved)&&saved.length)return saved.map(id=>WORDS.find(w=>w.id===id)).filter(Boolean)}catch(e){}
+ const now=Date.now(), due=shuffle(WORDS.filter(w=>state(w.id).reviews>0&&state(w.id).due<=now)), fresh=shuffle(WORDS.filter(w=>state(w.id).reviews===0));
+ let chosen=[...due.slice(0,25),...fresh.slice(0,25)];
+ if(chosen.length<50){const used=new Set(chosen.map(w=>w.id));chosen.push(...shuffle(WORDS.filter(w=>!used.has(w.id))).slice(0,50-chosen.length))}
+ chosen=shuffle(chosen).slice(0,Math.min(50,WORDS.length));
+ try{localStorage.setItem(key,JSON.stringify(chosen.map(w=>w.id)))}catch(e){}
+ return chosen;
+}
+function startStudy(mode){
+ if(!ready){alert('IndexedDB 연결이 완료되지 않았습니다. 잠시 후 다시 시도해 주세요.');return}
+ studyMode=mode;const now=Date.now();
+ if(mode==='daily')queue=makeDailySet();
+ else queue=shuffle(WORDS.filter(w=>mode==='new'?state(w.id).reviews===0:(state(w.id).reviews>0&&state(w.id).due<=now)));
+ if(!queue.length){alert(mode==='due'?'지금 복습할 단어가 없습니다.':'학습할 단어가 없습니다.');return}
+ showTab('study');nextCard();
+}
+function nextCard(){
+ current=queue.shift()||null;
+ const answer=document.getElementById('answerArea'),btn=document.getElementById('revealBtn'),ratings=document.getElementById('ratingButtons');
+ answer.hidden=true;ratings.hidden=true;btn.hidden=false;btn.onclick=reveal;
+ if(!current){document.getElementById('studyTag').textContent='COMPLETE';document.getElementById('frontWord').textContent='학습 완료!';document.getElementById('frontPos').textContent='수고했어요.';btn.textContent='홈으로 돌아가기';btn.onclick=()=>showTab('home');document.getElementById('studyCount').textContent='완료';return}
+ document.getElementById('studyTag').textContent=state(current.id).reviews?'REVIEW':'NEW WORD';
+ document.getElementById('frontWord').textContent=current.word;document.getElementById('frontPos').textContent=current.pos+' · '+current.level;
+ document.getElementById('studyCount').textContent=(queue.length+1)+'개 남음';btn.textContent='정답 확인';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function reveal(){
+ if(!current)return;const s=state(current.id),box=document.getElementById('answerArea');
+ box.hidden=false;
+ box.innerHTML='<div class="label">MEANING</div><div style="font-size:19px;font-weight:750">'+esc(current.meaning)+'</div>'+
+ '<div class="divider"></div><div class="label">COLLOCATIONS</div><div>'+esc(current.collocations)+'</div>'+
+ '<div class="divider"></div><div class="label">EXAMPLE</div><div class="example">'+esc(current.example)+'</div><div class="translation">'+esc(current.translation)+'</div>'+
+ '<button class="audio" onclick="speakText('+JSON.stringify(current.example).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+')">🔊 예문 듣기</button>'+
+ '<div id="extraExamples"></div><button class="ghost" style="width:100%" onclick="showExtraExamples()">＋ 추가 예문 보기</button>'+
+ '<div class="divider"></div><div class="small muted">'+esc(current.category)+' · '+esc(current.importance)+'</div>'+
+ '<button class="ghost" style="margin-top:12px;width:100%" onclick="toggleFavorite('+current.id+')">'+(s.favorite?'★ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button>';
+ document.getElementById('revealBtn').hidden=true;document.getElementById('ratingButtons').hidden=false;
+}
+function speakText(text){if(!('speechSynthesis' in window)){alert('이 브라우저에서는 음성 읽기를 지원하지 않습니다.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text||''));u.lang='en-US';u.rate=0.88;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang&&x.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function showExtraExamples(){
+ if(!current)return;const box=document.getElementById('extraExamples');
+ const extras=current.extraExamples||[];
+ if(!extras.length){box.innerHTML='<div class="help" style="margin-top:10px">이 단어의 추가 예문은 아직 준비 중입니다. 부정확한 문장을 자동으로 만들어 보여주기보다, 단어별로 자연스러운 일상·업무 예문을 검수해 순차적으로 추가할게요.</div>';return}
+ box.innerHTML='<div class="divider"></div><div class="label">MORE EXAMPLES</div>'+extras.map(x=>'<div class="example-card"><div>'+esc(x)+'</div><button class="audio" onclick="speakText('+JSON.stringify(x).replace(/"/g,'&quot;')+')">🔊 듣기</button></div>').join('');
+}
+async function rate(r){
+ if(!current)return;let s={...state(current.id)},now=Date.now(),mins=[10,1440,4320,10080];
+ if(r===0){s.interval=0;s.streak=0;s.due=now+mins[0]*60000;s.mastered=false}
+ else if(r===1){s.interval=Math.max(1,Math.round((s.interval||1)*1.2));s.streak=0;s.due=now+mins[1]*60000;s.mastered=false}
+ else if(r===2){s.interval=s.interval?Math.max(3,Math.round(s.interval*s.ease)):3;s.streak++;s.due=now+Math.max(mins[2],s.interval*1440)*60000}
+ else{s.interval=s.interval?Math.max(7,Math.round(s.interval*s.ease*1.3)):7;s.streak++;s.due=now+Math.max(mins[3],s.interval*1440)*60000}
+ s.reviews++;
+ if(r===3&&s.streak>=3)s.mastered=true;
+ const ok=await saveRecord(current.id,s);if(ok)nextCard();
+}
+async function toggleFavorite(id){
+ const s={...state(id),favorite:!state(id).favorite};const ok=await saveRecord(id,s);
+ if(ok){if(current&&current.id===id)reveal();renderDictionary()}
+}
+function renderDictionary(){
+ const q=document.getElementById('search').value.trim().toLowerCase(),cat=document.getElementById('catFilter').value,lev=document.getElementById('levelFilter').value;
+ const filtered=WORDS.filter(w=>(!q||[w.word,w.meaning,w.example,w.translation,w.collocations].join(' ').toLowerCase().includes(q))&&(!cat||w.category.includes(cat))&&(!lev||w.level===lev));
+ document.getElementById('resultCount').textContent=filtered.length+'개 단어';
+ document.getElementById('wordList').innerHTML=filtered.map(w=>'<div class="wordrow" onclick="showDetail('+w.id+')"><div><strong>'+esc(w.word)+'</strong><small>'+esc(w.meaning)+' · '+esc(w.pos)+'</small></div><span class="tag">'+esc(w.level)+'</span></div>').join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+}
+function showDetail(id){
+ const w=WORDS.find(x=>x.id===id),s=state(id);
+ document.getElementById('wordList').innerHTML='<button class="ghost" onclick="renderDictionary()">← 목록으로</button><div style="padding:16px 2px"><div class="tag blue">'+esc(w.category)+'</div><div class="word">'+esc(w.word)+'</div><div class="pos">'+esc(w.pos)+' · '+esc(w.level)+' · '+esc(w.importance)+'</div><div class="meaning">'+esc(w.meaning)+'</div><div class="divider"></div><div class="label">COLLOCATIONS</div><p>'+esc(w.collocations)+'</p><div class="label">EXAMPLE</div><div class="example">'+esc(w.example)+'</div><div class="translation">'+esc(w.translation)+'</div>'+(w.extraExamples&&w.extraExamples.length?'<div class="divider"></div><div class="label">MORE EXAMPLES</div>'+w.extraExamples.map(x=>'<div class="example-card">'+esc(x)+'<br><button class="audio" onclick="speakText('+JSON.stringify(x).replace(/"/g,'&quot;')+')">🔊 듣기</button></div>').join(''):'')+'<div class="divider"></div><button class="secondary" onclick="toggleFavorite('+id+')">'+(s.favorite?'★ 즐겨찾기 해제':'☆ 즐겨찾기')+'</button></div>';
+}
+function renderStats(){
+ const q=(document.getElementById('statsSearch')?.value||'').trim().toLowerCase();
+ const sorted=[...WORDS].filter(w=>!q||(w.word+' '+w.meaning).toLowerCase().includes(q)).sort((a,b)=>state(b.id).reviews-state(a.id).reviews||a.word.localeCompare(b.word));
+ const total=WORDS.reduce((n,w)=>n+state(w.id).reviews,0),studied=WORDS.filter(w=>state(w.id).reviews>0).length;
+ document.getElementById('statsSummary').innerHTML='<b>'+studied+'</b> / '+WORDS.length+'개 학습 · 누적 평가 <b>'+total+'</b>회';
+ document.getElementById('statsList').innerHTML=sorted.map(w=>'<div class="wordrow"><div><strong>'+esc(w.word)+'</strong><small>'+esc(w.meaning)+'</small></div><b>'+state(w.id).reviews+'회</b></div>').join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+}
+function renderReading(){
+ const daily=makeDailySet();
+ const targetWords=['inventory','discrepancy','shortage','shipment','warehouse','inbound','outbound','lead time','allocate','replenish','cycle count','coordinate','prioritize','resolve','optimize'];
+ const present=targetWords.filter(term=>daily.some(w=>w.word.toLowerCase()===term));
+ document.getElementById('readingMeta').textContent=dayKey()+' · 물류·업무 독해 연습';
+ const passage="Our warehouse team noticed a discrepancy between the actual inventory and the quantity shown in the system. Before making any adjustment, we decided to carry out a cycle count and check the inbound records. The count revealed a shortage in one storage location, while another location had a surplus. We contacted the supplier to confirm the shipment details and asked the carrier to update the delivery schedule. Since the lead time was longer than expected, we had to prioritize the parts needed for urgent dealer orders. The team coordinated with the outbound operation to allocate the available stock more efficiently. We also looked into the cause of the issue to prevent it from happening again. Once the records were corrected, we updated the inventory data and shared the results with the relevant teams. Our goal is not only to resolve the current problem but also to optimize the process and maintain consistent inventory accuracy.";
+ const translation="창고팀은 실제 재고와 시스템에 표시된 수량 사이에 차이가 있다는 것을 발견했다. 조정을 하기 전에 재고 실사를 실시하고 입고 기록을 확인하기로 했다. 실사 결과 한 보관 위치에서는 재고 부족이, 다른 위치에서는 초과 재고가 확인됐다. 공급업체에 연락해 선적 정보를 확인하고 운송업체에는 배송 일정 업데이트를 요청했다. 리드타임이 예상보다 길었기 때문에 긴급 딜러 주문에 필요한 부품을 우선 처리해야 했다. 팀은 가용 재고를 더 효율적으로 할당하기 위해 출고 운영팀과 조율했다. 또한 같은 문제가 재발하지 않도록 원인을 조사했다. 기록을 수정한 뒤 재고 데이터를 업데이트하고 관련 팀에 결과를 공유했다. 우리의 목표는 현재 문제를 해결하는 것뿐 아니라 프로세스를 최적화하고 일관된 재고 정확도를 유지하는 것이다.";
+ document.getElementById('readingText').textContent=passage;
+ document.getElementById('readingNote').textContent=translation;
+ const dialogue=[['A','We found a discrepancy between the system quantity and the actual stock.'],['B','Have we carried out a cycle count to confirm the shortage?'],['A','Yes. The count is complete, and we are looking into the cause.'],['B','Please coordinate with the inbound team and confirm the shipment details.'],['A','I will. We also need to prioritize the urgent dealer orders because the lead time is longer than expected.'],['B','Agreed. Let’s allocate the available stock first and follow up with the supplier about replenishment.'],['A','Once the issue is resolved, I’ll update the inventory records and share the results.']];
+ document.getElementById('dialogueText').innerHTML=dialogue.map(([who,line])=>'<p><b>'+who+':</b> '+esc(line)+'</p>').join('');
+ const used=['inventory','discrepancy','actual','carry out','cycle count','inbound','shortage','surplus','supplier','shipment','lead time','prioritize','coordinate','allocate','outbound','resolve','optimize'].filter(term=>WORDS.some(w=>w.word.toLowerCase()===term));
+ document.getElementById('readingNote').innerHTML=esc(translation)+'<div class="divider"></div><b>오늘의 50개 중 이 지문과 연결되는 단어</b><div>'+(present.length?present.map(x=>'<span class="tag blue">'+esc(x)+'</span>').join(''):'<span class="small muted">오늘 선정된 단어 중 이 지문의 표제어와 일치하는 항목이 없습니다. 아래 핵심 표현으로 별도 복습할 수 있습니다.</span>')+'</div><div class="divider"></div><b>지문의 핵심 표현</b><div>'+used.map(x=>'<span class="tag blue">'+esc(x)+'</span>').join('')+'</div>'; 
+}
+async function exportBackup(){
+ if(!ready){alert('저장소에 연결되지 않아 백업할 수 없습니다.');return}
+ try{
+  const records=await dbGetAll();
+  const payload={app:'My English Vault',schemaVersion:1,exportedAt:new Date().toISOString(),wordCount:WORDS.length,progress:records};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='my-english-vault-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  alert('백업 파일을 만들었습니다. Safari 다운로드 항목에서 파일을 열고 공유 → 파일에 저장 → iCloud Drive를 선택해 주세요.');
+ }catch(e){alert('백업 생성 실패: '+e.message)}
+}
+async function importBackup(ev){
+ const file=ev.target.files&&ev.target.files[0];if(!file)return;
+ try{
+  const payload=JSON.parse(await file.text());
+  if(payload.app!=='My English Vault'||payload.schemaVersion!==1||!Array.isArray(payload.progress))throw new Error('지원하지 않는 백업 파일입니다.');
+  const valid=payload.progress.map(r=>normalizeRecord(r.wordId,r)).filter(r=>Number.isInteger(r.wordId)&&r.wordId>=1);
+  if(!confirm(valid.length+'개 단어의 학습 기록을 복원합니다. 현재 기록은 백업 내용으로 대체됩니다. 계속할까요?'))return;
+  await dbReplaceAll(valid);progress={};valid.forEach(r=>{const id=r.wordId;delete r.wordId;progress[id]=r});
+  updateStats();refreshDbDetails();alert('백업을 복원했습니다.');
+ }catch(e){alert('복원에 실패했습니다: '+e.message)}
+ finally{ev.target.value=''}
+}
+async function requestPersistence(){
+ if(!navigator.storage||!navigator.storage.persist){alert('이 Safari 버전에서는 저장 공간 보존 요청 기능을 지원하지 않습니다. iCloud 백업을 정기的으로 만들어 주세요.');return}
+ try{const granted=await navigator.storage.persist();alert(granted?'브라우저가 저장 공간 보존 요청을 승인했습니다. 그래도 iCloud 백업은 계속 권장합니다.':'브라우저가 저장 공간 보존 요청을 승인하지 않았습니다. iCloud 백업을 정기적으로 만들어 주세요.')}
+ catch(e){alert('요청을 처리하지 못했습니다. iCloud 백업을 이용해 주세요.')}
+}
+async function resetProgress(){
+ if(!confirm('모든 학습 기록과 즐겨찾기를 초기화할까요? 이 작업은 되돌릴 수 없습니다. 먼저 백업하는 것을 권장합니다.'))return;
+ try{await dbReplaceAll([]);progress={};updateStats();refreshDbDetails();alert('학습 기록을 초기화했습니다.')}catch(e){alert('초기화 실패: '+e.message)}
+}
+const cats=[...new Set(WORDS.flatMap(w=>w.category.split('·')))].sort();
+document.getElementById('catFilter').innerHTML+=[...new Set(cats)].map(c=>'<option>'+esc(c)+'</option>').join('');
+init();
+</script>
+</body></html>
